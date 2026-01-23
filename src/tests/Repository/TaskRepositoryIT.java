@@ -17,6 +17,7 @@ public class TaskRepositoryIT {
         var user_test = new User();
         var manager_test = new User();
         var task_test = new Task();
+        var task_delete = new Task();
         var requester_test = new User();
     
         user_test.setUsername("Adrien");
@@ -34,6 +35,9 @@ public class TaskRepositoryIT {
         task_test.setRequester(requester_test);
         task_test = taskRepository.save(task_test);
 
+        task_delete.setId(11);
+        task_delete.deleteTask(11);
+        
 
         Assertion.assertThat(user_test.getId()).isEqualTo(6);
         Assertion.assertThat(user_test.getUsername()).isEqualTo("Adrien");
@@ -46,6 +50,8 @@ public class TaskRepositoryIT {
         Assertion.assertThat(task_test.getAssignedUser()).isEqualTo(user_test);
         Assertion.assertThat(task_test.getRequester()).isEqualTo(requester_test);
 
+        Assertion.assertThat(task_delete.getId()).isEqualTo(Null);
+        
     }
 
 }   
